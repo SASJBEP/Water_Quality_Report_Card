@@ -1,0 +1,46 @@
+---
+title: "2025 St. Joseph Bay Water Quality Report Card"
+output: html_notebook
+---
+
+Load packages and color schemes
+
+```{r}
+h2o_p<-c("ggplot2", "dplyr", "tidyverse", "tidyr", "psych", "grid", "gridExtra", "ggpubr", "RcolorBrewer", "lubridate", "readr", "purrr", "EnvStats", "broom")
+
+lapply(h2o_p, require, character.only = TRUE)
+
+my.colors<-colors()[c(7,8,47,28,35,92,81,95,142,642,131, 419,624,542)]
+
+sasj_colors<-c("#63909A", "#325760", "#F6E7C6", "#CEB888", "#782F40", "#997b48", "#16343b", "#fffdf3", "#36454F", "#000000", "#bca67f","#808080")
+
+
+
+
+library(odbc)
+library(dplyr)
+library(dbplyr)
+library(haven)
+library(rempsyc)
+library(psych)
+```
+
+
+
+Read in summary functions
+```{r}
+mean_   <- function(...) mean(..., na.rm=T)
+median_ <- function(...) median(..., na.rm=T)
+sum_    <- function(...) sum(..., na.rm=T)
+sd_     <- function(v)   sqrt(sum_((v-mean_(v))^2) / length(v))
+cor_    <- function(...) cor(..., use='pairwise.complete.obs')
+max_    <- function(...) max(..., na.rm=T)
+min_    <- function(...) min(..., na.rm=T)
+pmax_   <- function(...) pmax(..., na.rm=T)
+pmin_   <- function(...) pmin(..., na.rm=T)
+se    <- std <- function(x, na.rm = T) {
+ if (na.rm) x <- na.omit(x)
+ sqrt(var(x) / length(x))
+}
+agm<- function(...) geometric.mean(..., na.rm= T)
+```
